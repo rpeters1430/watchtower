@@ -1425,6 +1425,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update actions/setup-node digest to 8fccf15 by @renovate[bot]
 - Update module github.com/docker/compose/v5 to v5.8.1 by @renovate[bot]
 - Update ghcr.io/rpeters1430/watchtower-dashboard:latest docker digest to 918fbde by @renovate[bot]
 - Update patch dependency updates by @renovate[bot]
@@ -3147,9 +3148,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#251](https://github.com/rpeters1430/watchtower/pull/251)
-- @github-actions[bot] made their first contribution in [#253](https://github.com/rpeters1430/watchtower/pull/253)
+- @rpeters1430 made their first contribution in [#256](https://github.com/rpeters1430/watchtower/pull/256)
 - @renovate[bot] made their first contribution
+- @github-actions[bot] made their first contribution in [#254](https://github.com/rpeters1430/watchtower/pull/254)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
