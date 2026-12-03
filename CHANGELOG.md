@@ -217,6 +217,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Restart Compose dependents during targeted updates by @rpeters1430
 - Support clipboard copy from HTTP NAS dashboard by @rpeters1430
 - Keep following an update after a phone sleeps by @claude
 - Apply hook timeout during output capture by @rpeters1430
@@ -3150,9 +3151,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#259](https://github.com/rpeters1430/watchtower/pull/259)
+- @rpeters1430 made their first contribution in [#261](https://github.com/rpeters1430/watchtower/pull/261)
+- @github-actions[bot] made their first contribution in [#260](https://github.com/rpeters1430/watchtower/pull/260)
 - @renovate[bot] made their first contribution
-- @github-actions[bot] made their first contribution in [#258](https://github.com/rpeters1430/watchtower/pull/258)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
