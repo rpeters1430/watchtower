@@ -380,14 +380,25 @@ func Update(
 		}
 	}
 
+	// Targeted requests check only matching images, but managed dependents
+	// also need to participate in the stop and recreation order.
+	restartCandidates := filteredContainers
+	if config.RestartFilter != nil && len(filteredContainers) > 0 {
+		for _, c := range unmonitoredContainers(allContainers, filteredContainers) {
+			if c.IsRunning() && !c.IsWatchtower() && !c.IsMonitorOnly(config) && config.RestartFilter(c) {
+				restartCandidates = append(restartCandidates, c)
+			}
+		}
+	}
+
 	// Build the dependency graph once. The cycle check, every dependency sort,
 	// and the implicit restarts below use it, so each link resolves to the same
 	// container throughout the scan. A graph that cannot be built fails the
 	// first sort. Unmonitored containers are passed so that a link naming one
 	// resolves to it, and is left alone, rather than to a monitored container.
 	graph, graphErr := sorter.NewDependencyGraph(log,
-		filteredContainers,
-		unmonitoredContainers(allContainers, filteredContainers),
+		restartCandidates,
+		unmonitoredContainers(allContainers, restartCandidates),
 		config.UseComposeDependsOn,
 	)
 
@@ -856,7 +867,7 @@ func Update(
 	allContainersToRestart := reconcileImplicitRestartsExcluding(log,
 		graph,
 		allContainers,
-		filteredContainers,
+		restartCandidates,
 		config,
 		inCycle,
 	)
@@ -910,7 +921,7 @@ func Update(
 		log,
 		graph,
 		allContainers,
-		filteredContainers,
+		restartCandidates,
 		config,
 		excluded,
 	)
@@ -938,6 +949,12 @@ func Update(
 		allContainersToRestart,
 		config,
 	)
+
+	for _, c := range allContainersToRestart {
+		if _, exists := (*progress)[c.ID()]; !exists {
+			progress.AddScanned(log, c, "", config)
+		}
+	}
 
 	if config.RollingRestart {
 		// Apply rolling restarts for all containers in dependency order.

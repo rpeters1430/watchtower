@@ -7,9 +7,13 @@ import (
 	"testing"
 	"time"
 
+	dockerContainer "github.com/moby/moby/api/types/container"
+	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/nicholas-fedor/watchtower/internal/actions"
+	actionmocks "github.com/nicholas-fedor/watchtower/internal/actions/mocks"
 	"github.com/nicholas-fedor/watchtower/internal/api/config"
 	"github.com/nicholas-fedor/watchtower/internal/logging"
 	"github.com/nicholas-fedor/watchtower/internal/metrics"
@@ -184,4 +188,60 @@ func TestRegisterUpdateRoute_TimeoutIsServiceUnavailable(t *testing.T) {
 	defer resp.Body.Close()
 
 	assert.Equal(t, http.StatusServiceUnavailable, resp.StatusCode)
+}
+
+func TestTargetedUpdateRestartsComposeDependent(t *testing.T) {
+	makeService := func(service, dependsOn string) types.Container {
+		name := "project-" + service + "-1"
+		return actionmocks.CreateMockContainerWithConfig(name, "/"+name, service+":latest",
+			true, false, time.Now(), &dockerContainer.Config{
+				Labels: map[string]string{
+					"com.docker.compose.project":    "project",
+					"com.docker.compose.service":    service,
+					"com.docker.compose.depends_on": dependsOn,
+				},
+			})
+	}
+	db := makeService("db", "")
+	web := makeService("web", "db:service_started:true")
+	worker := makeService("worker", "")
+	data := &actionmocks.TestData{
+		Containers: []types.Container{db, web, worker},
+		Staleness:  map[string]bool{db.Name(): true, web.Name(): true, worker.Name(): true},
+	}
+	client := actionmocks.CreateMockClient(data, false, false)
+	logger := zerolog.Nop()
+	var report types.Report
+	var updateErr error
+
+	app := testApp()
+	registerUpdateRoute(t.Context(), app, testAuthMiddleware(), config.Options{
+		Logger:         &logger,
+		UpdateLock:     scheduling.NewUpdateLock(),
+		BaseParams:     types.UpdateParams{UseComposeDependsOn: true},
+		Filter:         func(types.FilterableContainer) bool { return true },
+		FilterByImage:  func(_ []string, base types.Filter) types.Filter { return base },
+		DefaultMetrics: func() *metrics.Metrics { return testMetrics },
+		RunUpdatesWithNotifications: func(ctx context.Context, filter types.Filter, params types.UpdateParams) *metrics.Metric {
+			params.Filter = filter
+			report, _, updateErr = actions.Update(&logger, ctx, client, params)
+			return &metrics.Metric{}
+		},
+	})
+
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/v1/update?container=project-db-1", nil)
+	req.Header.Set("Authorization", "Bearer test")
+	resp, err := app.Test(req)
+	require.NoError(t, err)
+	defer resp.Body.Close()
+	require.Equal(t, http.StatusOK, resp.StatusCode)
+	require.NoError(t, updateErr)
+	require.NotNil(t, report)
+	assert.EqualValues(t, 1, data.IsContainerStaleCount.Load())
+	assert.Equal(t, []string{web.Name(), db.Name()}, data.StopOrder)
+	assert.Equal(t, []string{db.Name(), web.Name()}, data.CreateOrder)
+	require.Len(t, report.Updated(), 1)
+	assert.Equal(t, db.ID(), report.Updated()[0].ID())
+	require.Len(t, report.Restarted(), 1)
+	assert.Equal(t, web.ID(), report.Restarted()[0].ID())
 }
