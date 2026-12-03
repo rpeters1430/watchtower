@@ -22,6 +22,10 @@ func registerUpdateRoute(ctx context.Context, app *fiber.App, auth fiber.Handler
 	handler := update.NewWithTimeout(opts.Logger, func(updateCtx context.Context, images, containers []string) *mt.Metric {
 		params := config.BuildUpdateParams(opts)
 
+		if len(images) > 0 || len(containers) > 0 {
+			params.RestartFilter = opts.Filter
+		}
+
 		imageFilter := opts.FilterByImage(images, opts.Filter)
 
 		containerFilter := update.ContainerFilter(containers)

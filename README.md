@@ -33,7 +33,7 @@ The goal of this fork is to make Watchtower easier to use, with a web UI built i
 | **Settings you can change while running** | Turn monitor-only mode, cleanup of old images, and rolling restarts on or off, and change the update schedule, from the UI or the `/v1/settings` API. No restart needed. |
 | **Scan history** | Every scheduled scan, update, and update check is recorded and shown in the UI or at `/v1/history`. |
 | **Saved state** | With a volume mounted at `/data`, changed settings and scan history survive restarts. Without it, both are kept in memory and nothing fails. |
-| **Single-container updates** | Update one container from the UI without touching the rest. |
+| **Single-container updates** | Check and update a selected container from the UI. Watchtower also restarts managed containers that depend on it. |
 
 The image is published as `ghcr.io/rpeters1430/watchtower:latest` from the `main` branch. Each build is also tagged `sha-<commit>` if you need to pin or roll back to a specific one. Only `linux/amd64` images are built.
 

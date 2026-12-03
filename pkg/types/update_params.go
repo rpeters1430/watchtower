@@ -9,6 +9,7 @@ import (
 // UpdateParams defines options for the Update function.
 type UpdateParams struct {
 	Filter              Filter                  `json:"-"`                             // Container filter.
+	RestartFilter       Filter                  `json:"-"`                             // Additional managed containers eligible for dependency restarts.
 	Cleanup             bool                    `json:"cleanup"`                       // Remove old images if true.
 	NoRestart           bool                    `json:"no_restart"`                    // Skip restarts if true.
 	ReviveStopped       bool                    `json:"revive_stopped"`                // Start stopped containers after update if true.
