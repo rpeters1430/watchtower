@@ -1427,6 +1427,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Chores
 
 - Update minor dependency updates by @renovate[bot]
+- Update minor dependency updates by @renovate[bot]
 - Update module github.com/onsi/ginkgo/v2 to v2.35.0 by @renovate[bot]
 - Update actions/setup-node digest to 8fccf15 by @renovate[bot]
 - Update module github.com/docker/compose/v5 to v5.8.1 by @renovate[bot]
@@ -3151,9 +3152,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#261](https://github.com/rpeters1430/watchtower/pull/261)
-- @github-actions[bot] made their first contribution in [#260](https://github.com/rpeters1430/watchtower/pull/260)
+- @rpeters1430 made their first contribution in [#263](https://github.com/rpeters1430/watchtower/pull/263)
 - @renovate[bot] made their first contribution
+- @github-actions[bot] made their first contribution in [#262](https://github.com/rpeters1430/watchtower/pull/262)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
