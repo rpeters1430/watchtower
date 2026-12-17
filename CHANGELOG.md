@@ -1426,6 +1426,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update ghcr.io/rpeters1430/watchtower-dashboard:latest docker digest to 3047633 by @renovate[bot]
+- Update github/codeql-action action to v4.39.7 by @renovate[bot]
+- Update golang:1.27-alpine docker digest to 8a75a68 by @renovate[bot]
 - Update ghcr.io/rpeters1430/watchtower-dashboard:latest docker digest to 0895cc6 by @renovate[bot]
 - Update peter-evans/create-pull-request action to v8.1.4 by @renovate[bot]
 - Update minor dependency updates by @renovate[bot]
@@ -3175,9 +3178,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#288](https://github.com/rpeters1430/watchtower/pull/288)
-- @github-actions[bot] made their first contribution in [#296](https://github.com/rpeters1430/watchtower/pull/296)
+- @rpeters1430 made their first contribution in [#298](https://github.com/rpeters1430/watchtower/pull/298)
 - @renovate[bot] made their first contribution
+- @github-actions[bot] made their first contribution in [#297](https://github.com/rpeters1430/watchtower/pull/297)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
