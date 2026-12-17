@@ -1426,6 +1426,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update peter-evans/create-pull-request action to v8.1.4 by @renovate[bot]
 - Update minor dependency updates by @renovate[bot]
 - Update alpine:3.25 docker digest to deacde4 by @renovate[bot]
 - Update golang:1.27-alpine docker digest to 5f45016 by @renovate[bot]
@@ -3173,9 +3174,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#290](https://github.com/rpeters1430/watchtower/pull/290)
+- @rpeters1430 made their first contribution in [#295](https://github.com/rpeters1430/watchtower/pull/295)
 - @renovate[bot] made their first contribution
-- @github-actions[bot] made their first contribution in [#289](https://github.com/rpeters1430/watchtower/pull/289)
+- @github-actions[bot] made their first contribution in [#294](https://github.com/rpeters1430/watchtower/pull/294)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
