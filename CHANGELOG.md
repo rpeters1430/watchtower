@@ -1426,6 +1426,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update minor dependency updates by @renovate[bot]
+- Update alpine:3.25 docker digest to deacde4 by @renovate[bot]
+- Update golang:1.27-alpine docker digest to 5f45016 by @renovate[bot]
+- Update golang:1.27.5-alpine docker digest to 5f45016 by @renovate[bot]
 - Update ghcr.io/rpeters1430/watchtower-dashboard:latest docker digest to 884e2bb by @renovate[bot]
 - Update golang:1.27-alpine docker digest to 116c17d by @renovate[bot]
 - Update golang:alpine3.24 docker digest to 73ccbb5 by @renovate[bot]
@@ -3169,9 +3173,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#280](https://github.com/rpeters1430/watchtower/pull/280)
+- @rpeters1430 made their first contribution in [#290](https://github.com/rpeters1430/watchtower/pull/290)
 - @renovate[bot] made their first contribution
-- @github-actions[bot] made their first contribution in [#287](https://github.com/rpeters1430/watchtower/pull/287)
+- @github-actions[bot] made their first contribution in [#289](https://github.com/rpeters1430/watchtower/pull/289)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
