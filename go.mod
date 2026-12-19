@@ -13,7 +13,7 @@ require (
 	github.com/distribution/reference v0.6.0
 	github.com/docker/cli v29.10.2+incompatible
 	github.com/docker/compose/v5 v5.8.1
-	github.com/go-git/go-git/v5 v5.19.4
+	github.com/go-git/go-git/v5 v5.19.5
 	github.com/gofiber/contrib/v3/swaggo v1.0.21
 	github.com/gofiber/contrib/v3/zerolog v1.1.15
 	github.com/gofiber/fiber/v3 v3.8.0
