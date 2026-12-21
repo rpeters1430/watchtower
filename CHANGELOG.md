@@ -1426,6 +1426,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update securego/gosec action to v2.31.0 by @renovate[bot]
 - Update minor dependency updates by @renovate[bot]
 - Update patch dependency updates by @renovate[bot]
 - Update golangci/golangci-lint-action action to v10 by @renovate[bot]
@@ -3183,9 +3184,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#306](https://github.com/rpeters1430/watchtower/pull/306)
+- @rpeters1430 made their first contribution in [#309](https://github.com/rpeters1430/watchtower/pull/309)
+- @github-actions[bot] made their first contribution in [#310](https://github.com/rpeters1430/watchtower/pull/310)
 - @renovate[bot] made their first contribution
-- @github-actions[bot] made their first contribution in [#305](https://github.com/rpeters1430/watchtower/pull/305)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
