@@ -1426,6 +1426,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update ghcr.io/rpeters1430/watchtower-dashboard:latest docker digest to f6a950e by @renovate[bot]
+- Update step-security/harden-runner action to v2.24.1 by @renovate[bot]
+- Update minor dependency updates by @renovate[bot]
 - Update securego/gosec action to v2.31.0 by @renovate[bot]
 - Update minor dependency updates by @renovate[bot]
 - Update patch dependency updates by @renovate[bot]
@@ -3184,9 +3187,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#309](https://github.com/rpeters1430/watchtower/pull/309)
-- @github-actions[bot] made their first contribution in [#310](https://github.com/rpeters1430/watchtower/pull/310)
+- @rpeters1430 made their first contribution in [#302](https://github.com/rpeters1430/watchtower/pull/302)
 - @renovate[bot] made their first contribution
+- @github-actions[bot] made their first contribution in [#311](https://github.com/rpeters1430/watchtower/pull/311)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
