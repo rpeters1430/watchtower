@@ -1426,6 +1426,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update module github.com/nicholas-fedor/shoutrrr to v0.28.0 by @renovate[bot]
 - Update ghcr.io/rpeters1430/watchtower-dashboard:latest docker digest to f6a950e by @renovate[bot]
 - Update step-security/harden-runner action to v2.24.1 by @renovate[bot]
 - Update minor dependency updates by @renovate[bot]
@@ -3187,9 +3188,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#302](https://github.com/rpeters1430/watchtower/pull/302)
+- @rpeters1430 made their first contribution in [#315](https://github.com/rpeters1430/watchtower/pull/315)
 - @renovate[bot] made their first contribution
-- @github-actions[bot] made their first contribution in [#311](https://github.com/rpeters1430/watchtower/pull/311)
+- @github-actions[bot] made their first contribution in [#314](https://github.com/rpeters1430/watchtower/pull/314)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
