@@ -217,6 +217,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Repair failing Go tests and make fork publishing safer by @rpeters1430
 - Restart Compose dependents during targeted updates by @rpeters1430
 - Support clipboard copy from HTTP NAS dashboard by @rpeters1430
 - Keep following an update after a phone sleeps by @claude
@@ -3193,9 +3194,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#323](https://github.com/rpeters1430/watchtower/pull/323)
+- @rpeters1430 made their first contribution in [#327](https://github.com/rpeters1430/watchtower/pull/327)
+- @github-actions[bot] made their first contribution in [#326](https://github.com/rpeters1430/watchtower/pull/326)
 - @renovate[bot] made their first contribution
-- @github-actions[bot] made their first contribution in [#325](https://github.com/rpeters1430/watchtower/pull/325)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
