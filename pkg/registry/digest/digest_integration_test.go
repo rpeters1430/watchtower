@@ -96,14 +96,11 @@ var _ = ginkgo.Describe("Digests", func() {
 		nil,
 	)
 
-	// newTestAuthClient creates a test AuthClient with optional TLS handshake timeout
-	newTestAuthClient := func(timeout ...time.Duration) auth.Client {
+	// newTestAuthClient creates a test AuthClient
+	newTestAuthClient := func() auth.Client {
 		transport := &http.Transport{
 			TLSClientConfig:   &tls.Config{InsecureSkipVerify: true},
 			DisableKeepAlives: true,
-		}
-		if len(timeout) > 0 {
-			transport.TLSHandshakeTimeout = timeout[0]
 		}
 
 		return &testAuthClient{
@@ -1357,7 +1354,8 @@ var _ = ginkgo.Describe("Digests", func() {
 				Username: "testuser",
 				Password: "testpass",
 			}
-			jsonData, _ := json.Marshal(creds)
+			jsonData, err := json.Marshal(creds)
+			gomega.Expect(err).NotTo(gomega.HaveOccurred())
 			inputAuth := base64.StdEncoding.EncodeToString(jsonData)
 
 			result := auth.TransformAuth(testLog(), inputAuth)
@@ -1379,7 +1377,8 @@ var _ = ginkgo.Describe("Digests", func() {
 				Username: "",
 				Password: "",
 			}
-			jsonData, _ := json.Marshal(creds)
+			jsonData, err := json.Marshal(creds)
+			gomega.Expect(err).NotTo(gomega.HaveOccurred())
 			inputAuth := base64.StdEncoding.EncodeToString(jsonData)
 
 			result := auth.TransformAuth(testLog(), inputAuth)

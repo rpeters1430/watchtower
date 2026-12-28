@@ -66,14 +66,15 @@ func ParseTag(tag string) (*ParsedTag, bool) {
 		return nil, false
 	}
 
-	m := versionPattern.FindStringSubmatch(tag)
-	if len(m) < 4 {
+	parts := versionPattern.FindStringSubmatch(tag)
+	const tagMatchCount = 4
+	if len(parts) < tagMatchCount {
 		return nil, false
 	}
 
-	prefix := m[1]
-	numStr := m[2]
-	suffix := m[3]
+	prefix := parts[1]
+	numStr := parts[2]
+	suffix := parts[3]
 
 	numParts := strings.Split(numStr, ".")
 	numbers := make([]int, 0, len(numParts))
@@ -122,21 +123,21 @@ func (pt *ParsedTag) Compare(other *ParsedTag) int {
 	}
 
 	for i := 0; i < maxLen; i++ {
-		a := 0
+		left := 0
 		if i < len(pt.Numbers) {
-			a = pt.Numbers[i]
+			left = pt.Numbers[i]
 		}
 
-		b := 0
+		right := 0
 		if i < len(other.Numbers) {
-			b = other.Numbers[i]
+			right = other.Numbers[i]
 		}
 
-		if a < b {
+		if left < right {
 			return -1
 		}
 
-		if a > b {
+		if left > right {
 			return 1
 		}
 	}
@@ -201,13 +202,13 @@ func FindNewerVersions(currentTag string, availableTags []string) []string {
 	}
 
 	// Sort descending (highest version first)
-	sort.Slice(matches, func(i, j int) bool {
-		cmp := matches[i].parsed.Compare(matches[j].parsed)
+	sort.Slice(matches, func(left, right int) bool {
+		cmp := matches[left].parsed.Compare(matches[right].parsed)
 		if cmp != 0 {
 			return cmp > 0
 		}
 
-		return matches[i].parsed.Original > matches[j].parsed.Original
+		return matches[left].parsed.Original > matches[right].parsed.Original
 	})
 
 	results := make([]string, 0, len(matches))

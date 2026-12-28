@@ -268,7 +268,8 @@ func GetContainerDetailsWithTagLookup(
 			if tags.IsVersioned(currentTag) {
 				containerDetails.IsVersioned = true
 
-				fetchCtx, cancelFetch := context.WithTimeout(ctx, 2*time.Second)
+				const tagLookupTimeout = 2 * time.Second
+				fetchCtx, cancelFetch := context.WithTimeout(ctx, tagLookupTimeout)
 				tagList, err := lookup(fetchCtx, c)
 				cancelFetch()
 
@@ -292,7 +293,12 @@ func GetContainerDetailsWithTagLookup(
 func lookupRegistryTags(ctx context.Context, c types.Container) ([]string, error) {
 	nopLog := zerolog.Nop()
 
-	return tags.FetchTags(ctx, &nopLog, c, "", auth.NewAuthClient(nil, registryConfig.Registry{}), registryConfig.Registry{})
+	result, err := tags.FetchTags(ctx, &nopLog, c, "", auth.NewAuthClient(nil, registryConfig.Registry{}), registryConfig.Registry{})
+	if err != nil {
+		return nil, fmt.Errorf("failed to look up registry tags: %w", err)
+	}
+
+	return result, nil
 }
 
 // parseTaggedImage extracts reference.NamedTagged from an image name.

@@ -1337,7 +1337,8 @@ var _ = ginkgo.Describe("the auth module", func() {
 				Username: "testuser",
 				Password: "testpass",
 			}
-			jsonData, _ := json.Marshal(creds)
+			jsonData, err := json.Marshal(creds)
+			gomega.Expect(err).NotTo(gomega.HaveOccurred())
 			inputAuth := base64.StdEncoding.EncodeToString(jsonData)
 
 			result := TransformAuth(testLog(), inputAuth)
@@ -1359,7 +1360,8 @@ var _ = ginkgo.Describe("the auth module", func() {
 				Username: "",
 				Password: "",
 			}
-			jsonData, _ := json.Marshal(creds)
+			jsonData, err := json.Marshal(creds)
+			gomega.Expect(err).NotTo(gomega.HaveOccurred())
 			inputAuth := base64.StdEncoding.EncodeToString(jsonData)
 
 			result := TransformAuth(testLog(), inputAuth)
@@ -1378,7 +1380,8 @@ var _ = ginkgo.Describe("the auth module", func() {
 			}{
 				Username: "testuser",
 			}
-			jsonData, _ := json.Marshal(creds)
+			jsonData, err := json.Marshal(creds)
+			gomega.Expect(err).NotTo(gomega.HaveOccurred())
 			inputAuth := base64.StdEncoding.EncodeToString(jsonData)
 
 			result := TransformAuth(testLog(), inputAuth)
@@ -1391,7 +1394,8 @@ var _ = ginkgo.Describe("the auth module", func() {
 			}{
 				Password: "testpass",
 			}
-			jsonData, _ := json.Marshal(creds)
+			jsonData, err := json.Marshal(creds)
+			gomega.Expect(err).NotTo(gomega.HaveOccurred())
 			inputAuth := base64.StdEncoding.EncodeToString(jsonData)
 
 			result := TransformAuth(testLog(), inputAuth)

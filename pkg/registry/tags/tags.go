@@ -3,6 +3,7 @@ package tags
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -30,8 +31,9 @@ type cachedTagList struct {
 }
 
 var (
-	tagsCache   sync.Map
-	tagsCacheMu sync.Mutex
+	errRegistryStatus = errors.New("registry returned unexpected status")
+	tagsCache         sync.Map
+	tagsCacheMu       sync.Mutex
 )
 
 // TagListResponse represents the OCI/Docker distribution spec tags list JSON payload.
@@ -118,7 +120,7 @@ func FetchTags(
 		if authErr != nil {
 			return nil, fmt.Errorf("registry returned status %s for tags list (auth error: %w)", resp.Status, authErr)
 		}
-		return nil, fmt.Errorf("registry returned status %s for tags list", resp.Status)
+		return nil, fmt.Errorf("%w: %s for tags list", errRegistryStatus, resp.Status)
 	}
 
 	lr := io.LimitReader(resp.Body, maxTagsResponseSize)

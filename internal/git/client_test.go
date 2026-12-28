@@ -997,14 +997,14 @@ func TestGitHubAPIWithRewrittenClient(t *testing.T) {
 	mux.HandleFunc("/repos/org/app/git/ref/heads/main", func(w http.ResponseWriter, r *http.Request) {
 		assert.Empty(t, r.Header.Get("Authorization"))
 
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]any{
 			"object": map[string]any{"sha": "apihash", "type": "commit"},
-		})
+		}))
 	})
 	mux.HandleFunc("/repos/org/app/tags", func(w http.ResponseWriter, _ *http.Request) {
-		_ = json.NewEncoder(w).Encode([]map[string]any{
+		assert.NoError(t, json.NewEncoder(w).Encode([]map[string]any{
 			{"name": "v1.0.1", "commit": map[string]string{"sha": "tag1"}},
-		})
+		}))
 	})
 
 	srv := httptest.NewServer(mux)
@@ -1081,7 +1081,7 @@ func TestClassifyHostsDetectsProviders(t *testing.T) {
 
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v1/version", func(w http.ResponseWriter, _ *http.Request) {
-			_ = json.NewEncoder(w).Encode(map[string]string{"version": "1.22.0"})
+			assert.NoError(t, json.NewEncoder(w).Encode(map[string]string{"version": "1.22.0"}))
 		})
 
 		srv := httptest.NewServer(mux)
@@ -1100,11 +1100,11 @@ func TestClassifyHostsDetectsProviders(t *testing.T) {
 
 		mux := http.NewServeMux()
 		mux.HandleFunc("/api/v4/metadata", func(w http.ResponseWriter, _ *http.Request) {
-			_ = json.NewEncoder(w).Encode(map[string]any{
+			assert.NoError(t, json.NewEncoder(w).Encode(map[string]any{
 				"version":    "16.8.1",
 				"revision":   "cbe7d4e7",
 				"enterprise": false,
-			})
+			}))
 		})
 
 		srv := httptest.NewServer(mux)
@@ -1143,10 +1143,10 @@ func TestClassifyHostsDetectsProviders(t *testing.T) {
 
 		mux := http.NewServeMux()
 		mux.HandleFunc("/gitlab/api/v4/metadata", func(w http.ResponseWriter, _ *http.Request) {
-			_ = json.NewEncoder(w).Encode(map[string]any{
+			assert.NoError(t, json.NewEncoder(w).Encode(map[string]any{
 				"version":  "16.8.1",
 				"revision": "abc",
-			})
+			}))
 		})
 
 		srv := httptest.NewServer(mux)
@@ -1257,9 +1257,9 @@ func TestGitHubRefTriesTagsAfterMissingBranch(t *testing.T) {
 		w.WriteHeader(http.StatusNotFound)
 	})
 	mux.HandleFunc("/repos/org/app/git/ref/tags/v1.2.3", func(w http.ResponseWriter, _ *http.Request) {
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		assert.NoError(t, json.NewEncoder(w).Encode(map[string]any{
 			"object": map[string]any{"sha": "tagcommit", "type": "commit"},
-		})
+		}))
 	})
 
 	srv := httptest.NewServer(mux)
@@ -1286,17 +1286,17 @@ func TestGitHubTagsFollowsLinkHeader(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/repos/org/app/tags", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("page") == "2" {
-			_ = json.NewEncoder(w).Encode([]map[string]any{
+			assert.NoError(t, json.NewEncoder(w).Encode([]map[string]any{
 				{"name": "v1.0.1", "commit": map[string]string{"sha": "newer"}},
-			})
+			}))
 
 			return
 		}
 
 		w.Header().Set("Link", `<https://api.github.com/repos/org/app/tags?page=2>; rel="next"`)
-		_ = json.NewEncoder(w).Encode([]map[string]any{
+		assert.NoError(t, json.NewEncoder(w).Encode([]map[string]any{
 			{"name": "v1.0.0", "commit": map[string]string{"sha": "older"}},
-		})
+		}))
 	})
 
 	srv := httptest.NewServer(mux)

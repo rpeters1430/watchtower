@@ -101,17 +101,17 @@ var _ = ginkgo.Describe("ListSourceContainers", func() {
 	}
 
 	// Helper to mock container and image inspect
-	mockInspects := func(containerID string) []http.HandlerFunc {
+	mockInspects := func() []http.HandlerFunc {
 		return []http.HandlerFunc{
 			ghttp.CombineHandlers(
 				ghttp.VerifyRequest(
 					"GET",
 					gomega.MatchRegexp(
-						fmt.Sprintf("^/v[0-9.]+/containers/%s/json$", containerID),
+						fmt.Sprintf("^/v[0-9.]+/containers/%s/json$", testContainerID),
 					),
 				),
 				ghttp.RespondWithJSONEncoded(http.StatusOK, dockerContainer.InspectResponse{
-					ID:    containerID,
+					ID:    testContainerID,
 					Name:  "/test-container",
 					Image: "test-image:latest",
 					State: &dockerContainer.State{
@@ -141,7 +141,7 @@ var _ = ginkgo.Describe("ListSourceContainers", func() {
 			mockServer.AppendHandlers(
 				verifyFilters([]string{"running"}),
 			)
-			mockServer.AppendHandlers(mockInspects(testContainerID)...)
+			mockServer.AppendHandlers(mockInspects()...)
 
 			containers, err := ListSourceContainers(testLog(), context.Background(),
 				docker,
@@ -158,7 +158,7 @@ var _ = ginkgo.Describe("ListSourceContainers", func() {
 			mockServer.AppendHandlers(
 				verifyFilters([]string{"running", "created", "exited"}),
 			)
-			mockServer.AppendHandlers(mockInspects(testContainerID)...)
+			mockServer.AppendHandlers(mockInspects()...)
 
 			containers, err := ListSourceContainers(testLog(), context.Background(),
 				docker,
@@ -175,7 +175,7 @@ var _ = ginkgo.Describe("ListSourceContainers", func() {
 			mockServer.AppendHandlers(
 				verifyFilters([]string{"running", "restarting"}),
 			)
-			mockServer.AppendHandlers(mockInspects(testContainerID)...)
+			mockServer.AppendHandlers(mockInspects()...)
 
 			containers, err := ListSourceContainers(testLog(), context.Background(),
 				docker,
@@ -192,7 +192,7 @@ var _ = ginkgo.Describe("ListSourceContainers", func() {
 			mockServer.AppendHandlers(
 				verifyFilters([]string{"running"}),
 			)
-			mockServer.AppendHandlers(mockInspects(testContainerID)...)
+			mockServer.AppendHandlers(mockInspects()...)
 
 			containers, err := ListSourceContainers(testLog(), context.Background(),
 				docker,

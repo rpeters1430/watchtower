@@ -217,7 +217,7 @@ func splitOwnerRepo(host, path string) (string, string, string, bool) {
 //   - bool: True when the ref exists.
 //   - error: Non-nil on HTTP failure.
 func (c *Client) githubRef(ctx context.Context, host string, origin url.URL, owner, repo, ref string) (resolvedRef, bool, error) {
-	endpoint := c.githubAPIAt(origin, host, "repos", owner, repo, "git", "ref", ref)
+	endpoint := c.githubAPIAt(origin, host, append([]string{"repos", owner, repo, "git", "ref"}, strings.Split(ref, "/")...)...)
 
 	var body struct {
 		Object struct {
@@ -456,14 +456,14 @@ func (c *Client) gitlabTags(ctx context.Context, host string, origin url.URL, ow
 //   - bool: True when the ref exists.
 //   - error: Non-nil on HTTP failure.
 func (c *Client) giteaRef(ctx context.Context, host string, origin url.URL, owner, repo, ref string) (resolvedRef, bool, error) {
-	endpoint := c.giteaAPIAt(origin, host, "repos", owner, repo, "git", "refs", "heads", ref)
+	endpoint := c.giteaAPIAt(origin, host, append([]string{"repos", owner, repo, "git", "refs", "heads"}, strings.Split(ref, "/")...)...)
 
 	resolved, found, err := c.giteaRefs(ctx, endpoint.String(), ref, kindBranch, host)
 	if err != nil || found {
 		return resolved, found, err
 	}
 
-	endpoint = c.giteaAPIAt(origin, host, "repos", owner, repo, "git", "refs", "tags", ref)
+	endpoint = c.giteaAPIAt(origin, host, append([]string{"repos", owner, repo, "git", "refs", "tags"}, strings.Split(ref, "/")...)...)
 
 	return c.giteaRefs(ctx, endpoint.String(), ref, kindTag, host)
 }
