@@ -1430,6 +1430,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update github.com/tonistiigi/fsutil digest to 5fbfb20 by @renovate[bot]
 - Update module github.com/cenkalti/backoff/v7 to v7.1.3 by @renovate[bot]
 - Update module github.com/nicholas-fedor/shoutrrr to v0.29.0 by @renovate[bot]
 - Update patch dependency updates by @renovate[bot]
@@ -3197,9 +3198,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#329](https://github.com/rpeters1430/watchtower/pull/329)
-- @github-actions[bot] made their first contribution in [#328](https://github.com/rpeters1430/watchtower/pull/328)
+- @rpeters1430 made their first contribution in [#333](https://github.com/rpeters1430/watchtower/pull/333)
 - @renovate[bot] made their first contribution
+- @github-actions[bot] made their first contribution in [#332](https://github.com/rpeters1430/watchtower/pull/332)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
