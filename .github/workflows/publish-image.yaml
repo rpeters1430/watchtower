@@ -24,10 +24,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/test.yaml
+    permissions:
+      contents: read
+
+  lint:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/lint-go.yaml
+    permissions:
+      contents: read
+      pull-requests: read
+
   publish:
+    needs: [test, lint]
     name: Build and Push to GHCR
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     permissions:
       contents: read # For code checkout
       packages: write # For pushing the image to ghcr.io
@@ -59,25 +74,25 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest
+            type=sha,format=short
+
       - name: Build and Push Image
-        env:
-          REPOSITORY: ${{ github.repository }}
-          COMMIT_SHA: ${{ github.sha }}
-          SERVER_URL: ${{ github.server_url }}
-        run: |
-          image="ghcr.io/${REPOSITORY,,}"
-          short_sha="${COMMIT_SHA::7}"
-          # Only main publishes. "latest" is the tag to run; sha-<short> pins
-          # a specific build for rollback.
-          tags=(--tag "${image}:latest" --tag "${image}:sha-${short_sha}")
-
-          docker buildx build \
-            --file build/docker/Dockerfile.self-local \
-            --platform linux/amd64,linux/arm64 \
-            --label "org.opencontainers.image.source=${SERVER_URL}/${REPOSITORY}" \
-            --label "org.opencontainers.image.url=${SERVER_URL}/${REPOSITORY}" \
-            --label "org.opencontainers.image.revision=${COMMIT_SHA}" \
-            "${tags[@]}" \
-            --push \
-            .
-
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          file: build/docker/Dockerfile.self-local
+          platforms: linux/amd64,linux/arm64
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          push: true
+          cache-from: type=gha,scope=watchtower
+          cache-to: type=gha,scope=watchtower,mode=max
+          provenance: mode=max
+          sbom: true

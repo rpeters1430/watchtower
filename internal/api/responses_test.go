@@ -212,6 +212,16 @@ func fixtureOptions(client container.Client, store *metrics.Metrics) config.Opti
 		UnblockHTTPAPI:      true,
 		NoStartupMessage:    true,
 		Client:              client,
+		ContainerTagLookup: func(_ context.Context, c types.Container) ([]string, error) {
+			switch c.ImageName() {
+			case "nginx:1.27":
+				return []string{"1.27", "1.28", "1.29"}, nil
+			case "redis:7":
+				return []string{"7", "7.2", "8"}, nil
+			default:
+				return []string{}, nil
+			}
+		},
 		Filter:              func(types.FilterableContainer) bool { return true },
 		FilterDesc:          "Checking all containers (except explicitly disabled with label)",
 		IncludeStopped:      true,

@@ -130,8 +130,7 @@ dockers_v2:
   - id: "watchtower-manifest"
     ids: ["watchtower-binary"]
     images:
-      - "nickfedor/watchtower"
-      - "ghcr.io/nicholas-fedor/watchtower"
+      - "ghcr.io/{{ .Env.GITHUB_REPOSITORY }}"
     tags:
       - "{{ .Major }}"
       - "{{ .Major }}.{{ .Minor }}"
@@ -152,7 +151,7 @@ dockers_v2:
       org.opencontainers.image.source: "{{ .GitURL }}"
       org.opencontainers.image.description: "Automate Docker container updates."
       org.opencontainers.image.licenses: "Apache-2.0"
-      org.opencontainers.image.url: "https://github.com/nicholas-fedor/watchtower"
+      org.opencontainers.image.url: "https://github.com/{{ .Env.GITHUB_REPOSITORY }}"
       org.opencontainers.image.documentation: "https://watchtower.nickfedor.com"
       com.centurylinklabs.watchtower: "true"
 
@@ -162,8 +161,7 @@ dockers_v2:
   - id: "watchtower-amd64"
     ids: ["watchtower-binary"]
     images:
-      - "nickfedor/watchtower"
-      - "ghcr.io/nicholas-fedor/watchtower"
+      - "ghcr.io/{{ .Env.GITHUB_REPOSITORY }}"
     tags:
       - "amd64-{{ .Major }}"
       - "amd64-{{ .Major }}.{{ .Minor }}"
@@ -180,15 +178,14 @@ dockers_v2:
       org.opencontainers.image.source: "{{ .GitURL }}"
       org.opencontainers.image.description: "Automate Docker container updates."
       org.opencontainers.image.licenses: "Apache-2.0"
-      org.opencontainers.image.url: "https://github.com/nicholas-fedor/watchtower"
+      org.opencontainers.image.url: "https://github.com/{{ .Env.GITHUB_REPOSITORY }}"
       org.opencontainers.image.documentation: "https://watchtower.nickfedor.com"
       com.centurylinklabs.watchtower: "true"
 
   - id: "watchtower-i386"
     ids: ["watchtower-binary"]
     images:
-      - "nickfedor/watchtower"
-      - "ghcr.io/nicholas-fedor/watchtower"
+      - "ghcr.io/{{ .Env.GITHUB_REPOSITORY }}"
     tags:
       - "i386-{{ .Major }}"
       - "i386-{{ .Major }}.{{ .Minor }}"
@@ -205,15 +202,14 @@ dockers_v2:
       org.opencontainers.image.source: "{{ .GitURL }}"
       org.opencontainers.image.description: "Automate Docker container updates."
       org.opencontainers.image.licenses: "Apache-2.0"
-      org.opencontainers.image.url: "https://github.com/nicholas-fedor/watchtower"
+      org.opencontainers.image.url: "https://github.com/{{ .Env.GITHUB_REPOSITORY }}"
       org.opencontainers.image.documentation: "https://watchtower.nickfedor.com"
       com.centurylinklabs.watchtower: "true"
 
   - id: "watchtower-armhf"
     ids: ["watchtower-binary"]
     images:
-      - "nickfedor/watchtower"
-      - "ghcr.io/nicholas-fedor/watchtower"
+      - "ghcr.io/{{ .Env.GITHUB_REPOSITORY }}"
     tags:
       - "armhf-{{ .Major }}"
       - "armhf-{{ .Major }}.{{ .Minor }}"
@@ -230,15 +226,14 @@ dockers_v2:
       org.opencontainers.image.source: "{{ .GitURL }}"
       org.opencontainers.image.description: "Automate Docker container updates."
       org.opencontainers.image.licenses: "Apache-2.0"
-      org.opencontainers.image.url: "https://github.com/nicholas-fedor/watchtower"
+      org.opencontainers.image.url: "https://github.com/{{ .Env.GITHUB_REPOSITORY }}"
       org.opencontainers.image.documentation: "https://watchtower.nickfedor.com"
       com.centurylinklabs.watchtower: "true"
 
   - id: "watchtower-arm64v8"
     ids: ["watchtower-binary"]
     images:
-      - "nickfedor/watchtower"
-      - "ghcr.io/nicholas-fedor/watchtower"
+      - "ghcr.io/{{ .Env.GITHUB_REPOSITORY }}"
     tags:
       - "arm64v8-{{ .Major }}"
       - "arm64v8-{{ .Major }}.{{ .Minor }}"
@@ -255,15 +250,14 @@ dockers_v2:
       org.opencontainers.image.source: "{{ .GitURL }}"
       org.opencontainers.image.description: "Automate Docker container updates."
       org.opencontainers.image.licenses: "Apache-2.0"
-      org.opencontainers.image.url: "https://github.com/nicholas-fedor/watchtower"
+      org.opencontainers.image.url: "https://github.com/{{ .Env.GITHUB_REPOSITORY }}"
       org.opencontainers.image.documentation: "https://watchtower.nickfedor.com"
       com.centurylinklabs.watchtower: "true"
 
   - id: "watchtower-riscv64"
     ids: ["watchtower-binary"]
     images:
-      - "nickfedor/watchtower"
-      - "ghcr.io/nicholas-fedor/watchtower"
+      - "ghcr.io/{{ .Env.GITHUB_REPOSITORY }}"
     tags:
       - "riscv64-{{ .Major }}"
       - "riscv64-{{ .Major }}.{{ .Minor }}"
@@ -280,7 +274,7 @@ dockers_v2:
       org.opencontainers.image.source: "{{ .GitURL }}"
       org.opencontainers.image.description: "Automate Docker container updates."
       org.opencontainers.image.licenses: "Apache-2.0"
-      org.opencontainers.image.url: "https://github.com/nicholas-fedor/watchtower"
+      org.opencontainers.image.url: "https://github.com/{{ .Env.GITHUB_REPOSITORY }}"
       org.opencontainers.image.documentation: "https://watchtower.nickfedor.com"
       com.centurylinklabs.watchtower: "true"
 

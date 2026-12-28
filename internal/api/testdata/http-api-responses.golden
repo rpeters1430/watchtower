@@ -147,7 +147,13 @@ body:
       "enabled": true,
       "stale": false,
       "scope": "prod",
-      "policy": "auto"
+      "policy": "auto",
+      "is_versioned": true,
+      "newer_version_tag": "1.29",
+      "available_versions": [
+        "1.29",
+        "1.28"
+      ]
     },
     {
       "name": "web-2",
@@ -161,7 +167,13 @@ body:
       "enabled": true,
       "stale": false,
       "scope": "prod",
-      "policy": "auto"
+      "policy": "auto",
+      "is_versioned": true,
+      "newer_version_tag": "1.29",
+      "available_versions": [
+        "1.29",
+        "1.28"
+      ]
     },
     {
       "name": "worker",
@@ -189,7 +201,13 @@ body:
       "enabled": true,
       "stale": false,
       "scope": "",
-      "policy": "auto"
+      "policy": "auto",
+      "is_versioned": true,
+      "newer_version_tag": "8",
+      "available_versions": [
+        "8",
+        "7.2"
+      ]
     },
     {
       "name": "watchtower",
@@ -229,7 +247,13 @@ body:
       "enabled": true,
       "stale": false,
       "scope": "",
-      "policy": "auto"
+      "policy": "auto",
+      "is_versioned": true,
+      "newer_version_tag": "8",
+      "available_versions": [
+        "8",
+        "7.2"
+      ]
     }
   ],
   "count": 1,

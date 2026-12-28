@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     tags: ['v*.*.*']
+    paths:
+      - 'dashboard/**'
+      - '.github/workflows/publish-dashboard.yml'
   # Only pull requests that touch the dashboard. Runs for the changelog pull
   # requests that github-actions[bot] opens were rejected before any job
   # started, most likely because such runs cannot be granted the
@@ -29,11 +32,13 @@ jobs:
   test:
     name: Test dashboard
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: dashboard/go.mod
+          cache-dependency-path: dashboard/go.mod
       - name: Test dashboard handlers
         working-directory: dashboard
         run: go test ./...
@@ -50,6 +55,7 @@ jobs:
     name: Validate and publish dashboard image
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
@@ -159,8 +165,8 @@ jobs:
           load: ${{ env.PUBLISH != 'true' }}
           tags: ${{ steps.image.outputs.candidate }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=dashboard
+          cache-to: type=gha,scope=dashboard,mode=max
           provenance: ${{ env.PUBLISH == 'true' && 'mode=max' || 'false' }}
           sbom: ${{ env.PUBLISH == 'true' }}
 

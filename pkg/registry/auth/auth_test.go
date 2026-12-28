@@ -404,8 +404,7 @@ func Test_handleEmptyAuthHeader(t *testing.T) {
 				tt.response.redirected,
 				tt.response.redirectHost,
 				"",
-				"",
-				"",
+				false,
 				tt.response,
 			)
 			if tt.wantErr != nil {
@@ -427,8 +426,7 @@ func Test_handleBasicAuthChallenge(t *testing.T) {
 		redirected     bool
 		redirectHost   string
 		originalHost   string
-		originalScheme string
-		redirectScheme string
+		downgraded     bool
 		want           TokenResult
 		wantErr        bool
 		errContains    string
@@ -471,8 +469,7 @@ func Test_handleBasicAuthChallenge(t *testing.T) {
 			redirected:     true,
 			redirectHost:   "registry.example.com",
 			originalHost:   "registry.example.com",
-			originalScheme: "https",
-			redirectScheme: "https",
+			downgraded:     false,
 			want: TokenResult{
 				Token:         "Basic dGVzdA==",
 				ChallengeHost: "",
@@ -487,17 +484,16 @@ func Test_handleBasicAuthChallenge(t *testing.T) {
 			redirected:     true,
 			redirectHost:   "registry.example.com",
 			originalHost:   "registry.example.com",
-			originalScheme: "https",
-			redirectScheme: "http",
+			downgraded:     true,
 			want:           TokenResult{},
 			wantErr:        true,
-			errContains:    "cross-origin redirect not allowed for basic auth",
+			errContains:    "challenge redirected from https to http",
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := handleBasicAuthChallenge(testLog(), tt.registryAuth, tt.redirected, tt.redirectHost, tt.originalHost, tt.originalScheme, tt.redirectScheme)
+			got, err := handleBasicAuthChallenge(testLog(), tt.registryAuth, tt.redirected, tt.redirectHost, tt.originalHost, tt.downgraded)
 			if tt.wantErr {
 				assert.Error(t, err)
 
@@ -547,8 +543,7 @@ func Test_processChallengeResponse(t *testing.T) {
 		response       challengeResponse
 		registryAuth   string
 		originalHost   string
-		originalScheme string
-		redirectScheme string
+		downgraded     bool
 		setupMock      func(*mockAuth.MockClient)
 		want           TokenResult
 		wantErr        bool
@@ -635,12 +630,11 @@ func Test_processChallengeResponse(t *testing.T) {
 			},
 			registryAuth:   "dGVzdA==",
 			originalHost:   "registry.example.com",
-			originalScheme: "https",
-			redirectScheme: "http",
+			downgraded:     true,
 			setupMock:      func(*mockAuth.MockClient) {},
 			want:           TokenResult{},
 			wantErr:        true,
-			errContains:    "cross-origin redirect not allowed for basic auth",
+			errContains:    "challenge redirected from https to http",
 		},
 	}
 
@@ -666,8 +660,7 @@ func Test_processChallengeResponse(t *testing.T) {
 				tt.response.redirected,
 				tt.response.redirectHost,
 				tt.originalHost,
-				tt.originalScheme,
-				tt.redirectScheme,
+				tt.downgraded,
 				tt.response,
 			)
 			if tt.wantErr {
@@ -755,7 +748,7 @@ func Test_handleBearerAuth(t *testing.T) {
 
 			ctx := context.Background()
 
-			got, err := handleBearerAuth(testLog(), ctx, tt.wwwAuthHeader, mockContainer, tt.registryAuth, mockClient, registryConfig.Registry{}, false, "")
+			got, err := handleBearerAuth(testLog(), ctx, tt.wwwAuthHeader, mockContainer, tt.registryAuth, mockClient, registryConfig.Registry{}, false, "", "", false)
 			if tt.wantErr {
 				assert.Error(t, err)
 

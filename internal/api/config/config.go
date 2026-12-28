@@ -144,6 +144,9 @@ type Options struct {
 	LabelEnable bool
 	// Client is the Docker client used by API handlers.
 	Client container.Client
+	// ContainerTagLookup optionally supplies the registry tag lookup for container details.
+	// A nil value uses the normal registry client.
+	ContainerTagLookup func(context.Context, types.Container) ([]string, error)
 	// GitClient inspects remotes for Git-watched containers on /v1/check.
 	GitClient *git.Client
 	// Notifier sends update and check status messages.

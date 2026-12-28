@@ -123,7 +123,7 @@ func TestNotifyUpgrade_LegacyNotifiers(t *testing.T) {
 		"--notification-slack-channel", "#ops",
 		"--notification-msteams-hook", "https://example.webhook.office.com/webhookb2/aaaa@bbbb/IncomingWebhook/cccc/dddd",
 		"--notification-gotify-url", "https://gotify.example.com",
-		"--notification-gotify-token", "gotify-token",
+		"--notification-gotify-token", "Aaaaaaaaaaaaaaa",
 		"--notification-gotify-tls-skip-verify",
 	)
 	require.NoError(t, run.err)
