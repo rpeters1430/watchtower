@@ -1354,7 +1354,8 @@ var _ = ginkgo.Describe("Digests", func() {
 				Username: "testuser",
 				Password: "testpass",
 			}
-			jsonData, _ := json.Marshal(creds)
+			jsonData, err := json.Marshal(creds)
+			gomega.Expect(err).NotTo(gomega.HaveOccurred())
 			inputAuth := base64.StdEncoding.EncodeToString(jsonData)
 
 			result := auth.TransformAuth(testLog(), inputAuth)
@@ -1376,7 +1377,8 @@ var _ = ginkgo.Describe("Digests", func() {
 				Username: "",
 				Password: "",
 			}
-			jsonData, _ := json.Marshal(creds)
+			jsonData, err := json.Marshal(creds)
+			gomega.Expect(err).NotTo(gomega.HaveOccurred())
 			inputAuth := base64.StdEncoding.EncodeToString(jsonData)
 
 			result := auth.TransformAuth(testLog(), inputAuth)
