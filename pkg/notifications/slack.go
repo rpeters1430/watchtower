@@ -241,7 +241,7 @@ func (s *slackTypeNotifier) webhookChannel() string {
 
 // discordWebhookCredentials returns the webhook ID and token from the path
 // segments of a Discord wrapper hook URL.
-func discordWebhookCredentials(parts []string) (webhookID, token string, ok bool) {
+func discordWebhookCredentials(parts []string) (string, string, bool) {
 	// Drop the host, then an optional version segment after "api".
 	path := parts[1:]
 	if len(path) == 6 && path[0] == "api" && discordAPIVersionPattern.MatchString(path[1]) {
@@ -252,7 +252,7 @@ func discordWebhookCredentials(parts []string) (webhookID, token string, ok bool
 		return "", "", false
 	}
 
-	webhookID, token = path[2], path[3]
+	webhookID, token := path[2], path[3]
 	if blankPathSegment(webhookID) || blankPathSegment(token) {
 		return "", "", false
 	}

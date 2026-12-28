@@ -319,14 +319,14 @@ func (c *Client) githubAPI(host string, segments ...string) *url.URL {
 func (c *Client) githubAPIAt(origin url.URL, host string, segments ...string) *url.URL {
 	if strings.EqualFold(toHostname(host), "github.com") &&
 		(origin.Host == "" || strings.EqualFold(origin.Hostname(), "github.com")) {
-		return (&url.URL{Scheme: "https", Host: "api.github.com"}).JoinPath(segments...)
+		return joinEscaped(&url.URL{Scheme: "https", Host: "api.github.com"}, segments...)
 	}
 
 	if origin.Host == "" {
 		origin = c.originOf(host)
 	}
 
-	return origin.JoinPath(append([]string{"api", "v3"}, segments...)...)
+	return joinEscaped(&origin, append([]string{"api", "v3"}, segments...)...)
 }
 
 // gitlabAPI builds a GitLab REST URL under host/api/v4.
@@ -355,7 +355,7 @@ func (c *Client) gitlabAPIAt(origin url.URL, host string, segments ...string) *u
 		origin = c.originOf(host)
 	}
 
-	return origin.JoinPath(append([]string{"api", "v4"}, segments...)...)
+	return joinEscaped(&origin, append([]string{"api", "v4"}, segments...)...)
 }
 
 // giteaAPI builds a Gitea or Forgejo REST URL under host/api/v1.
@@ -384,7 +384,7 @@ func (c *Client) giteaAPIAt(origin url.URL, host string, segments ...string) *ur
 		origin = c.originOf(host)
 	}
 
-	return origin.JoinPath(append([]string{"api", "v1"}, segments...)...)
+	return joinEscaped(&origin, append([]string{"api", "v1"}, segments...)...)
 }
 
 // newGitHTTPClient builds an HTTP client for REST probes and API ref checks.
@@ -417,7 +417,7 @@ func newGitHTTPClient(timeout time.Duration, insecure bool, caPEM []byte) *http.
 	cfg := &tls.Config{MinVersion: tls.VersionTLS12}
 	if insecure {
 		// Operator opt-in via git-insecure-skip-tls for private CAs that cannot be bundled.
-		cfg.InsecureSkipVerify = true
+		cfg.InsecureSkipVerify = true //nolint:gosec // Explicit operator opt-in; verification remains on by default.
 	}
 
 	if len(caPEM) > 0 {
@@ -465,6 +465,12 @@ func joinEscaped(base *url.URL, segments ...string) *url.URL {
 
 	escaped := make([]string, 0, len(segments))
 	for _, segment := range segments {
+		for _, part := range strings.Split(segment, "/") {
+			if part == "." || part == ".." {
+				return &url.URL{}
+			}
+		}
+
 		escaped = append(escaped, url.PathEscape(segment))
 	}
 
@@ -472,7 +478,7 @@ func joinEscaped(base *url.URL, segments ...string) *url.URL {
 
 	parsed, err := url.Parse(raw)
 	if err != nil {
-		return base.JoinPath(segments...)
+		return &url.URL{}
 	}
 
 	return parsed

@@ -34,7 +34,6 @@ func TestParseTag(t *testing.T) {
 	assert.Equal(t, []int{15, 2}, pt.Numbers)
 	assert.Equal(t, "-alpine", pt.Suffix)
 
-	pt, ok = ParseTag("node:20.10.0-alpine3.18")
 	// If only tag component is passed:
 	pt, ok = ParseTag("20.10.0-alpine3.18")
 	require.True(t, ok)

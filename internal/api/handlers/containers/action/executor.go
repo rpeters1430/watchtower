@@ -37,6 +37,8 @@ var (
 	ErrWatchtowerContainer = errors.New("cannot perform action on Watchtower container")
 	// ErrInvalidTag indicates that the provided image tag or reference could not be parsed.
 	ErrInvalidTag = errors.New("invalid tag or image reference")
+	// ErrNoNewerVersion indicates the registry has no newer matching tag.
+	ErrNoNewerVersion = errors.New("no newer version found")
 )
 
 // Executor defines the interface for running lifecycle operations on a container.
@@ -46,6 +48,8 @@ type Executor interface {
 
 // defaultActionTimeout is the stop timeout used when none is configured.
 const defaultActionTimeout = 30 * time.Second
+
+const versionLookupTimeout = 10 * time.Second
 
 // containerExecutor is the concrete implementation of Executor.
 type containerExecutor struct {
@@ -297,15 +301,15 @@ func (e *containerExecutor) upgradeVersion(ctx context.Context, target types.Con
 
 		tagged, ok := ref.(reference.NamedTagged)
 		if !ok {
-			return fmt.Errorf("container image %s has no tag to upgrade from", target.ImageName())
+			return fmt.Errorf("%w: container image %s has no tag to upgrade from", ErrInvalidTag, target.ImageName())
 		}
 
 		currentTag := tagged.Tag()
 		if !tags.IsVersioned(currentTag) {
-			return fmt.Errorf("container image tag %s is not a versioned tag (e.g. latest)", currentTag)
+			return fmt.Errorf("%w: container image tag %s is not a versioned tag (e.g. latest)", ErrInvalidTag, currentTag)
 		}
 
-		fetchCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+		fetchCtx, cancel := context.WithTimeout(ctx, versionLookupTimeout)
 		defer cancel()
 
 		availableTags, err := tags.FetchTags(
@@ -322,7 +326,7 @@ func (e *containerExecutor) upgradeVersion(ctx context.Context, target types.Con
 
 		latestNewer, found := tags.GetLatestNewerVersion(currentTag, availableTags)
 		if !found {
-			return fmt.Errorf("no newer version found for tag %s", currentTag)
+			return fmt.Errorf("%w for tag %s", ErrNoNewerVersion, currentTag)
 		}
 
 		targetTag = latestNewer

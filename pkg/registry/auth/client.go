@@ -153,7 +153,7 @@ func configureTLS(log *zerolog.Logger, tlsConfig *tls.Config, settings registryC
 	// InsecureSkipVerify is intentional when the registry-tls-skip
 	// configuration option is set.
 	if settings.TLSSkip {
-		tlsConfig.InsecureSkipVerify = true
+		tlsConfig.InsecureSkipVerify = true //nolint:gosec // Explicit registry TLS skip setting; off by default.
 
 		if log != nil {
 			log.Debug().

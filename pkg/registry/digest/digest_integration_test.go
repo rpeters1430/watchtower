@@ -96,14 +96,11 @@ var _ = ginkgo.Describe("Digests", func() {
 		nil,
 	)
 
-	// newTestAuthClient creates a test AuthClient with optional TLS handshake timeout
-	newTestAuthClient := func(timeout ...time.Duration) auth.Client {
+	// newTestAuthClient creates a test AuthClient
+	newTestAuthClient := func() auth.Client {
 		transport := &http.Transport{
 			TLSClientConfig:   &tls.Config{InsecureSkipVerify: true},
 			DisableKeepAlives: true,
-		}
-		if len(timeout) > 0 {
-			transport.TLSHandshakeTimeout = timeout[0]
 		}
 
 		return &testAuthClient{

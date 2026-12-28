@@ -209,7 +209,8 @@ func TestHandler_Handle(t *testing.T) {
 			if str, ok := tt.body.(string); ok {
 				bodyReader = bytes.NewBufferString(str)
 			} else {
-				payload, _ := json.Marshal(tt.body)
+				payload, err := json.Marshal(tt.body)
+				require.NoError(t, err)
 				bodyReader = bytes.NewReader(payload)
 			}
 
