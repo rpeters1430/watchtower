@@ -217,6 +217,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fix Gotify test fixtures and test fail-closed Git URL validation by @rpeters1430
+- Resolve newly exposed lint and template test failures by @rpeters1430
 - Repair failing Go tests and make fork publishing safer by @rpeters1430
 - Restart Compose dependents during targeted updates by @rpeters1430
 - Support clipboard copy from HTTP NAS dashboard by @rpeters1430
@@ -1314,6 +1316,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests
 
+- Check remaining digest fixture marshal errors by @rpeters1430
 - Set only the lowercase podman variable in the env test by @nicholas-fedor
 - Add golden tests for notification batching by @nicholas-fedor
 - Characterize preRun by @nicholas-fedor
@@ -3194,8 +3197,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#327](https://github.com/rpeters1430/watchtower/pull/327)
-- @github-actions[bot] made their first contribution in [#326](https://github.com/rpeters1430/watchtower/pull/326)
+- @rpeters1430 made their first contribution in [#329](https://github.com/rpeters1430/watchtower/pull/329)
+- @github-actions[bot] made their first contribution in [#328](https://github.com/rpeters1430/watchtower/pull/328)
 - @renovate[bot] made their first contribution
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
