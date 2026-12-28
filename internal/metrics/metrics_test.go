@@ -6,6 +6,7 @@ import (
 	"sync"
 	"testing"
 	"testing/synctest"
+	"time"
 
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
@@ -127,7 +128,13 @@ func TestNewMetric(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := NewMetric(tt.args.report); !reflect.DeepEqual(got, tt.want) {
+			before := time.Now().UTC()
+			got := NewMetric(tt.args.report)
+			require.False(t, got.RecordedAt.Before(before))
+			require.False(t, got.RecordedAt.After(time.Now().UTC()))
+			want := *tt.want
+			want.RecordedAt = got.RecordedAt
+			if !reflect.DeepEqual(got, &want) {
 				t.Errorf("NewMetric() = %v, want %v", got, tt.want)
 			}
 		})
@@ -237,8 +244,13 @@ func TestNewMetric_ErrorHandling(t *testing.T) {
 
 				NewMetric(tt.report)
 			} else {
+				before := time.Now().UTC()
 				got := NewMetric(tt.report)
-				if !reflect.DeepEqual(got, tt.want) {
+				require.False(t, got.RecordedAt.Before(before))
+				require.False(t, got.RecordedAt.After(time.Now().UTC()))
+				want := *tt.want
+				want.RecordedAt = got.RecordedAt
+				if !reflect.DeepEqual(got, &want) {
 					t.Errorf("NewMetric() = %v, want %v", got, tt.want)
 				}
 			}

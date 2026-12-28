@@ -174,11 +174,12 @@ func (n *gotifyTypeNotifier) GetURL(_ *cobra.Command) (string, error) {
 
 	// Configure Gotify settings.
 	config := &gotify.Config{
-		Host:               apiURL.Host,
-		Path:               apiURL.Path,
-		DisableTLS:         apiURL.Scheme == "http",
-		InsecureSkipVerify: n.gotifyInsecureSkipVerify,
-		Token:              n.gotifyAppToken,
+		Host:          apiURL.Host,
+		Path:          apiURL.Path,
+		DisableTLS:    apiURL.Scheme == "http",
+		SkipTLSVerify: n.gotifyInsecureSkipVerify,
+		Token:         n.gotifyAppToken,
+		UseHeader:     true,
 	}
 
 	urlStr := config.GetURL().String()

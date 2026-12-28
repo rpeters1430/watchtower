@@ -249,7 +249,9 @@ var _ = ginkgo.Describe("handleUpdateResult", func() {
 	ginkgo.It("should return a failed zero metric when error is not nil and there is no report", func() {
 		err := errors.New("test error")
 		result := handleUpdateResult(testLogger(), nil, err, nil)
-		gomega.Expect(result).To(gomega.Equal(&metrics.Metric{ScanFailed: true}))
+		gomega.Expect(result).NotTo(gomega.BeNil())
+		gomega.Expect(result.RecordedAt.IsZero()).To(gomega.BeFalse())
+		gomega.Expect(result).To(gomega.Equal(&metrics.Metric{ScanFailed: true, RecordedAt: result.RecordedAt}))
 	})
 
 	ginkgo.It("should return the partial report's counts, marked failed, when error is not nil", func() {
@@ -264,7 +266,9 @@ var _ = ginkgo.Describe("handleUpdateResult", func() {
 
 		err := errors.New("rolling restart canceled")
 		result := handleUpdateResult(testLogger(), mockReport, err, nil)
-		gomega.Expect(result).To(gomega.Equal(&metrics.Metric{Scanned: 3, Updated: 1, Failed: 2, ScanFailed: true}))
+		gomega.Expect(result).NotTo(gomega.BeNil())
+		gomega.Expect(result.RecordedAt.IsZero()).To(gomega.BeFalse())
+		gomega.Expect(result).To(gomega.Equal(&metrics.Metric{Scanned: 3, Updated: 1, Failed: 2, ScanFailed: true, RecordedAt: result.RecordedAt}))
 	})
 
 	ginkgo.It("should return a failed zero metric when result is nil", func() {
@@ -293,7 +297,9 @@ var _ = ginkgo.Describe("handleUpdateResult", func() {
 		result := handleUpdateResult(testLogger(), nil, err, mockNotifier)
 
 		// Verify we got the expected metric
-		gomega.Expect(result).To(gomega.Equal(&metrics.Metric{ScanFailed: true}))
+		gomega.Expect(result).NotTo(gomega.BeNil())
+		gomega.Expect(result.RecordedAt.IsZero()).To(gomega.BeFalse())
+		gomega.Expect(result).To(gomega.Equal(&metrics.Metric{ScanFailed: true, RecordedAt: result.RecordedAt}))
 	})
 
 	ginkgo.It("should send the partial report when error occurs after some work", func() {
@@ -319,7 +325,9 @@ var _ = ginkgo.Describe("handleUpdateResult", func() {
 		result := handleUpdateResult(testLogger(), nil, err, nil)
 
 		// Verify we got the expected metric
-		gomega.Expect(result).To(gomega.Equal(&metrics.Metric{ScanFailed: true}))
+		gomega.Expect(result).NotTo(gomega.BeNil())
+		gomega.Expect(result.RecordedAt.IsZero()).To(gomega.BeFalse())
+		gomega.Expect(result).To(gomega.Equal(&metrics.Metric{ScanFailed: true, RecordedAt: result.RecordedAt}))
 	})
 
 	ginkgo.It("should not send notification when there is no error", func() {

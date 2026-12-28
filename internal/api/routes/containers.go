@@ -32,7 +32,7 @@ func registerContainersDetailsRoute(app *fiber.App, auth fiber.Handler, opts con
 		// Built per request so run-time settings changes show up.
 		detailsParams := config.BuildUpdateParams(opts)
 
-		return details.GetContainerDetails(ctx, opts.Client, opts.Filter, name, image, detailsParams)
+		return details.GetContainerDetailsWithTagLookup(ctx, opts.Client, opts.Filter, name, image, detailsParams, opts.ContainerTagLookup)
 	})
 	app.Get(handler.Path, auth, config.TimeoutMiddleware(), handler.Handle)
 }

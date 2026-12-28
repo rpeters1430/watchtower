@@ -2047,7 +2047,7 @@ func TestSendNotification_SingleFocusKeepsBatchingActive(t *testing.T) {
 // succeeds when given a valid Gotify URL matching expanded secret content.
 func TestCreateNotifier_AcceptsGotifyURLFromFileExpansion(t *testing.T) {
 	notifier := createTestNotifier(
-		[]string{"gotify://gotify.example.com/token123"},
+		[]string{"gotify://gotify.example.com/Aaaaaaaaaaaaaaa"},
 		zerolog.InfoLevel,
 		true,
 		StaticData{},

@@ -161,6 +161,23 @@ func GetContainerDetails(
 	imageFilter string,
 	params types.UpdateParams,
 ) ([]ContainerDetails, error) {
+	return GetContainerDetailsWithTagLookup(ctx, client, filter, nameFilter, imageFilter, params, nil)
+}
+
+// GetContainerDetailsWithTagLookup allows callers to supply a registry tag lookup.
+// A nil lookup uses the normal registry client.
+func GetContainerDetailsWithTagLookup(
+	ctx context.Context,
+	client container.Client,
+	filter types.Filter,
+	nameFilter, imageFilter string,
+	params types.UpdateParams,
+	lookup func(context.Context, types.Container) ([]string, error),
+) ([]ContainerDetails, error) {
+	if lookup == nil {
+		lookup = lookupRegistryTags
+	}
+
 	var list []types.Container
 
 	var err error
@@ -252,15 +269,7 @@ func GetContainerDetails(
 				containerDetails.IsVersioned = true
 
 				fetchCtx, cancelFetch := context.WithTimeout(ctx, 2*time.Second)
-				nopLog := zerolog.Nop()
-				tagList, err := tags.FetchTags(
-					fetchCtx,
-					&nopLog,
-					c,
-					"",
-					auth.NewAuthClient(nil, registryConfig.Registry{}),
-					registryConfig.Registry{},
-				)
+				tagList, err := lookup(fetchCtx, c)
 				cancelFetch()
 
 				if err == nil {
@@ -277,6 +286,13 @@ func GetContainerDetails(
 	}
 
 	return details, nil
+}
+
+// lookupRegistryTags fetches the available tags from the container's registry.
+func lookupRegistryTags(ctx context.Context, c types.Container) ([]string, error) {
+	nopLog := zerolog.Nop()
+
+	return tags.FetchTags(ctx, &nopLog, c, "", auth.NewAuthClient(nil, registryConfig.Registry{}), registryConfig.Registry{})
 }
 
 // parseTaggedImage extracts reference.NamedTagged from an image name.

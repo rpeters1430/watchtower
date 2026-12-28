@@ -3,15 +3,8 @@ name: Lint Go
 
 on:
   workflow_dispatch:
+  workflow_call:
   pull_request:
-    paths:
-      - cmd/**
-      - internal/**
-      - pkg/**
-      - tools/tplprev/**
-      - go.mod
-      - go.sum
-      - main.go
 
 permissions:
   contents: read # Set default read-only permissions
@@ -20,7 +13,9 @@ jobs:
   lint:
     name: Run Golangci-lint
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
+      contents: read
       pull-requests: read
     steps:
       - name: Harden the Runner (Step Security)
