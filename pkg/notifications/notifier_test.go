@@ -348,10 +348,10 @@ var _ = ginkgo.Describe("notifications", func() {
 				command := cmd.NewRootCommand()
 				flags.RegisterNotificationFlags(command)
 
-				token := "aaa"
+				token := "Aaaaaaaaaaaaaaa"
 				host := "shoutrrr.local"
 
-				expectedOutput := fmt.Sprintf("gotify://%s/%s?title=", host, token)
+				expectedOutput := fmt.Sprintf("gotify://%s/%s", host, token)
 
 				args := []string{
 					"--notifications",
@@ -362,7 +362,10 @@ var _ = ginkgo.Describe("notifications", func() {
 					token,
 				}
 
-				testURL(args, expectedOutput, time.Duration(0))
+				gomega.Expect(command.ParseFlags(args)).To(gomega.Succeed())
+				urls, delay := notifications.AppendLegacyUrls(testLog, []string{}, command)
+				gomega.Expect(urls).To(gomega.ContainElement(gomega.ContainSubstring(expectedOutput)))
+				gomega.Expect(delay).To(gomega.Equal(time.Duration(0)))
 			})
 		})
 		ginkgo.When("initializing a gotify notifier via NewNotifier", func() {
@@ -379,7 +382,7 @@ var _ = ginkgo.Describe("notifications", func() {
 					"--notification-gotify-url",
 					"https://gotify.example.com",
 					"--notification-gotify-token",
-					"test-token",
+					"Aaaaaaaaaaaaaaa",
 					"--notification-gotify-tls-skip-verify",
 				}
 				gomega.Expect(command.ParseFlags(args)).To(gomega.Succeed())
@@ -390,7 +393,7 @@ var _ = ginkgo.Describe("notifications", func() {
 
 				urls := notifier.GetURLs()
 				gomega.Expect(urls).
-					To(gomega.ContainElement(gomega.ContainSubstring("gotify://gotify.example.com/test-token")))
+					To(gomega.ContainElement(gomega.ContainSubstring("gotify://gotify.example.com/Aaaaaaaaaaaaaaa")))
 			})
 
 			ginkgo.It("should log token at trace level", func() {
@@ -403,7 +406,7 @@ var _ = ginkgo.Describe("notifications", func() {
 					"--notification-gotify-url",
 					"https://gotify.example.com",
 					"--notification-gotify-token",
-					"test-token",
+					"Aaaaaaaaaaaaaaa",
 				}
 				gomega.Expect(command.ParseFlags(args)).To(gomega.Succeed())
 
@@ -413,7 +416,7 @@ var _ = ginkgo.Describe("notifications", func() {
 
 				urls := notifier.GetURLs()
 				gomega.Expect(urls).
-					To(gomega.ContainElement(gomega.ContainSubstring("gotify://gotify.example.com/test-token")))
+					To(gomega.ContainElement(gomega.ContainSubstring("gotify://gotify.example.com/Aaaaaaaaaaaaaaa")))
 			})
 		})
 	})

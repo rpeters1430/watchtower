@@ -434,12 +434,19 @@ func TestJoinEscaped(t *testing.T) {
 		assert.Equal(t, "https://gitlab.com/api/v4/version", got.String())
 	})
 
-	t.Run("falls back to join path when parse fails", func(t *testing.T) {
+	t.Run("rejects dot segments", func(t *testing.T) {
+		t.Parallel()
+
+		base := &url.URL{Scheme: "https", Host: "gitlab.com", Path: "/api/v4"}
+		assert.Empty(t, joinEscaped(base, "projects", "../app").String())
+		assert.Empty(t, joinEscaped(base, "projects", ".").String())
+	})
+
+	t.Run("rejects malformed base URL", func(t *testing.T) {
 		t.Parallel()
 
 		base := &url.URL{Scheme: ":", Host: "x.com"}
 		got := joinEscaped(base, "projects", "group/app")
-		assert.NotNil(t, got)
-		assert.Contains(t, got.Path, "projects")
+		assert.Empty(t, got.String())
 	})
 }
