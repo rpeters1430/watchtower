@@ -132,7 +132,7 @@ require (
 	github.com/mitchellh/copystructure v1.2.0 // indirect
 	github.com/mitchellh/reflectwalk v1.0.2 // indirect
 	github.com/moby/buildkit v0.34.0 // indirect
-	github.com/moby/extensions v0.0.0-20261020100352-d2819d88bcbe // indirect
+	github.com/moby/extensions v0.0.0-20261126202744-bf2f48d23d9f // indirect
 	github.com/moby/go-archive v0.3.3 // indirect
 	github.com/moby/locker v1.0.1 // indirect
 	github.com/moby/patternmatcher v0.6.1 // indirect
