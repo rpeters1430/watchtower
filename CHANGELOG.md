@@ -1430,6 +1430,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update github.com/moby/extensions digest to bf2f48d by @renovate[bot]
+- Update ghcr.io/rpeters1430/watchtower-dashboard:latest docker digest to 0128090 by @renovate[bot]
+- Update github.com/xrash/smetrics digest to 39c47d9 by @renovate[bot]
 - Update github.com/planetscale/vtprotobuf digest to fc08dde by @renovate[bot]
 - Update github.com/tonistiigi/fsutil digest to 5fbfb20 by @renovate[bot]
 - Update module github.com/cenkalti/backoff/v7 to v7.1.3 by @renovate[bot]
@@ -3199,9 +3202,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#331](https://github.com/rpeters1430/watchtower/pull/331)
-- @github-actions[bot] made their first contribution in [#334](https://github.com/rpeters1430/watchtower/pull/334)
+- @rpeters1430 made their first contribution in [#330](https://github.com/rpeters1430/watchtower/pull/330)
 - @renovate[bot] made their first contribution
+- @github-actions[bot] made their first contribution in [#336](https://github.com/rpeters1430/watchtower/pull/336)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
