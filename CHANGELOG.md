@@ -1430,6 +1430,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chores
 
+- Update ghcr.io/rpeters1430/watchtower-dashboard:latest docker digest to f22c9ac by @renovate[bot]
+- Update google.golang.org/genproto/googleapis/api digest to 6871568 by @renovate[bot]
+- Update golang.org/x/exp digest to b60be12 by @renovate[bot]
 - Update github.com/moby/extensions digest to bf2f48d by @renovate[bot]
 - Update ghcr.io/rpeters1430/watchtower-dashboard:latest docker digest to 0128090 by @renovate[bot]
 - Update github.com/xrash/smetrics digest to 39c47d9 by @renovate[bot]
@@ -3202,9 +3205,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New Contributors
 
-- @rpeters1430 made their first contribution in [#330](https://github.com/rpeters1430/watchtower/pull/330)
+- @rpeters1430 made their first contribution in [#341](https://github.com/rpeters1430/watchtower/pull/341)
 - @renovate[bot] made their first contribution
-- @github-actions[bot] made their first contribution in [#336](https://github.com/rpeters1430/watchtower/pull/336)
+- @github-actions[bot] made their first contribution in [#340](https://github.com/rpeters1430/watchtower/pull/340)
 - @claude made their first contribution
 - @nicholas-fedor made their first contribution
 - @Copilot made their first contribution
