@@ -2,7 +2,7 @@
 # Use a strong password and keep the API token on the server side.
 services:
   watchtower-dashboard:
-    image: ghcr.io/rpeters1430/watchtower-dashboard:latest@sha256:f22c9ac5ce18177c3bb275abc5ef7404e808fc4298406823721897ab4e3757d9
+    image: ghcr.io/rpeters1430/watchtower-dashboard:latest@sha256:ac49287a5777a9b5babca4033722d2a99b9b0155c1325a1d342e08213cec9f87
     container_name: watchtower-dashboard
     restart: unless-stopped
     environment:
